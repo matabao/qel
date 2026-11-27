@@ -66,6 +66,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .hero h1 { font-size: clamp(2.55rem, 7vw, 5.65rem); line-height: 1.15; letter-spacing: -.055em; font-weight: 850; }
 .hero h1 span { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
 .hero p { margin-top: 20px; max-width: 32em; color: var(--muted); font-size: 1.06rem; }
+.exam-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 6px 13px;
+  border: 1px solid #548c7e;
+  border-radius: 8px;
+  background: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+.exam-link:hover { background: var(--pale); }
 .poetry-hero .shell { min-height: 235px; padding-block: 38px; }
 .poetry-hero h1 { font-size: clamp(2.55rem, 6vw, 4.4rem); }
 .orbit {
