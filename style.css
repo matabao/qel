@@ -96,6 +96,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .event-card { padding: 19px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
 .event-card h3 { font-size: 1.23rem; line-height: 1.4; overflow-wrap: anywhere; }
 .event-card p { margin-top: 8px; color: var(--muted); }
+.event-image { display: block; max-width: 100%; height: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; }
 .event:target .event-card { outline: 2px solid #2e826f; outline-offset: 2px; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px 24px; padding-block: 24px 68px; }

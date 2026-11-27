@@ -4,7 +4,7 @@
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 创建仓库，将本目录中的 `index.html`、`style.css`、`timeline.js`、`favicon.png`、`.nojekyll` 和 `README.md` 上传到同一分支的根目录。
+1. 在 GitHub 创建仓库，将本目录中的 `index.html`、`style.css`、`timeline.js`、`favicon.png`、`.nojekyll`、`README.md` 和 `assets` 文件夹上传到同一分支的根目录。
 2. 打开仓库的 **Settings → Pages**，将 **Source** 设为 **Deploy from a branch**。
 3. 选择刚上传文件的分支和 **/ (root)**，点击 **Save**。发布完成后，站点地址会显示在 Pages 设置页。
 
