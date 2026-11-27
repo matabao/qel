@@ -11,11 +11,11 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 1rem; }
+html { scroll-padding-top: 4.75rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.7; }
 h1, h2, h3, p, dd { margin: 0; }
 a { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
@@ -23,6 +23,37 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 .skip { position: fixed; top: 8px; left: 8px; padding: 8px 12px; background: white; z-index: 5; }
 .skip:not(:focus) { clip-path: inset(50%); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.site-header .shell {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.site-name, .site-nav a { text-decoration: none; font-weight: 700; }
+.site-name { color: var(--ink); white-space: nowrap; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.site-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 4px 11px;
+  border: 1px solid #548c7e;
+  border-radius: 8px;
+  background: var(--white);
+  font-size: .91rem;
+  white-space: nowrap;
+}
+.site-nav a:hover { background: var(--pale); }
+.site-nav a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: white; }
 
 .hero {
   isolation: isolate;
@@ -35,6 +66,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .hero h1 { font-size: clamp(2.55rem, 7vw, 5.65rem); line-height: 1.15; letter-spacing: -.055em; font-weight: 850; }
 .hero h1 span { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
 .hero p { margin-top: 20px; max-width: 32em; color: var(--muted); font-size: 1.06rem; }
+.poetry-hero .shell { min-height: 235px; padding-block: 38px; }
+.poetry-hero h1 { font-size: clamp(2.55rem, 6vw, 4.4rem); }
 .orbit {
   position: absolute;
   z-index: -1;
@@ -96,8 +129,28 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .event-card { padding: 19px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
 .event-card h3 { font-size: 1.23rem; line-height: 1.4; overflow-wrap: anywhere; }
 .event-card p { margin-top: 8px; color: var(--muted); }
+.event-quote { margin: 8px 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
 .event-image { display: block; max-width: 100%; height: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; }
 .event:target .event-card { outline: 2px solid #2e826f; outline-offset: 2px; }
+.works { display: grid; gap: 16px; max-width: 760px; }
+.work h2 { font-size: clamp(1.35rem, 4vw, 1.85rem); line-height: 1.4; }
+.work-text { margin-top: 17px; }
+.work .work-text > p {
+  color: var(--ink);
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-size: 1.08rem;
+  line-height: 1.95;
+}
+.work-text > p + p { margin-top: 12px; }
+.work-details { margin-top: 18px; border-top: 1px solid var(--line); }
+.work-details summary {
+  min-height: 44px;
+  padding-top: 10px;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.work-details .work-text { margin-top: 0; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px 24px; padding-block: 24px 68px; }
 .back-to-top {
@@ -121,7 +174,10 @@ footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; 
 
 @media (max-width: 680px) {
   .shell { width: calc(100% - 36px); }
+  .site-header .shell { min-height: 54px; }
+  .site-nav a { padding-inline: 8px; }
   .hero .shell { min-height: 315px; }
+  .poetry-hero .shell { min-height: 185px; }
   .orbit { right: -100px; width: 350px; opacity: .4; }
   .hero p { max-width: 25em; }
   .archive { padding-block: 31px 48px; }
