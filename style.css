@@ -66,11 +66,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .hero h1 { font-size: clamp(2.55rem, 7vw, 5.65rem); line-height: 1.15; letter-spacing: -.055em; font-weight: 850; }
 .hero h1 span { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
 .hero p { margin-top: 20px; max-width: 32em; color: var(--muted); font-size: 1.06rem; }
-.exam-link {
+.hero-actions { display: grid; justify-items: start; gap: 10px; margin-top: 18px; }
+.hero-actions a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  margin-top: 18px;
   padding: 6px 13px;
   border: 1px solid #548c7e;
   border-radius: 8px;
@@ -79,8 +79,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   text-decoration: none;
 }
 .exam-link:hover { background: var(--pale); }
-.poetry-hero .shell { min-height: 235px; padding-block: 38px; }
-.poetry-hero h1 { font-size: clamp(2.55rem, 6vw, 4.4rem); }
+.hero-actions .chronology-link { border-color: #a57226; background: #f6dfb1; color: #65401a; }
+.hero-actions .chronology-link:hover { background: #edca89; }
+.compact-hero .shell { min-height: 235px; padding-block: 38px; }
+.compact-hero h1 { font-size: clamp(2.55rem, 6vw, 4.4rem); }
 .orbit {
   position: absolute;
   z-index: -1;
@@ -178,6 +180,77 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   cursor: pointer;
 }
 .work-details .work-text { margin-top: 0; }
+.chronology-page {
+  --paper: #faf4eb;
+  --white: #fffaf4;
+  --ink: #392725;
+  --muted: #6b5049;
+  --line: #dfcab8;
+  --accent: #8b392f;
+  --pale: #f3e3d5;
+  --track: #c48a76;
+}
+.chronology-page .site-nav a { border-color: #ad7768; }
+.chronology-page .back-to-top { box-shadow: 0 3px 12px #3927251a; }
+.chronology-hero {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg, #f7e7d1, #efd7c7);
+}
+.chronology-hero .shell { max-width: 960px; padding-block: clamp(42px, 7vw, 88px); }
+.chronology-hero h1 {
+  color: #6b3029;
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+.chronology {
+  --track-x: .75rem;
+  --track-indent: 2.75rem;
+  position: relative;
+  max-width: 960px;
+  padding: 2.5rem 0 3.5rem var(--track-indent);
+}
+.chronology::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(2.5rem + 17px) 3.5rem;
+  left: var(--track-x);
+  width: 2px;
+  translate: -50% 0;
+  background: var(--track);
+}
+.race-period + .race-period { margin-top: 25px; }
+.race-heading, .race-event { position: relative; }
+.race-heading { padding-block: 8px 12px; border-bottom: 1px solid var(--line); }
+.race-heading h2 { color: #6b3029; font-size: clamp(1.2rem, 4vw, 1.7rem); line-height: 1.4; }
+.race-heading p { margin-top: 5px; color: var(--muted); }
+.race-heading::before, .race-event::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--track-x) - var(--track-indent));
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  translate: -50% 0;
+  background: var(--accent);
+}
+.race-events { margin: 0; padding: 0; list-style: none; }
+.race-event { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px 18px; padding-block: 14px; }
+.race-event::before { top: 23px; width: 9px; height: 9px; background: var(--paper); }
+.race-event + .race-event { border-top: 1px solid var(--line); }
+.race-date {
+  width: fit-content;
+  align-self: start;
+  padding-inline: 8px;
+  border-radius: 5px;
+  background: var(--pale);
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px 24px; padding-block: 24px 68px; }
 .back-to-top {
@@ -204,7 +277,7 @@ footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; 
   .site-header .shell { min-height: 54px; }
   .site-nav a { padding-inline: 8px; }
   .hero .shell { min-height: 315px; }
-  .poetry-hero .shell { min-height: 185px; }
+  .compact-hero .shell { min-height: 185px; }
   .orbit { right: -100px; width: 350px; opacity: .4; }
   .hero p { max-width: 25em; }
   .archive { padding-block: 31px 48px; }
@@ -213,4 +286,6 @@ footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; 
   .event::before { top: 7px; left: 0; }
   .event-date { padding-top: 0; }
   .event-card { padding: 15px; }
+  .chronology { --track-x: .4rem; --track-indent: 1.65rem; }
+  .race-event { grid-template-columns: minmax(0, 1fr); gap: 7px; }
 }
