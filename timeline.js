@@ -15,6 +15,11 @@ const events = Array.from(timeline.querySelectorAll('.event'), event => {
   return { event, number, text };
 });
 
+const examples = events.filter(({ number }) => Number(number) > 0).slice(0, 2).map(({ event }) => {
+  return event.querySelector('h3').textContent.split('/')[0].trim();
+});
+queryInput.placeholder = examples.length ? `例如 ${examples.join('、')}` : '搜索蛭朝纪事';
+
 function filterEvents() {
   const query = normalize(queryInput.value);
   let matches = 0;
