@@ -164,6 +164,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .event-card p { margin-top: 8px; color: var(--muted); }
 .event-quote { margin: 8px 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
 .event-image { display: block; max-width: 100%; height: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.event-image:only-child { margin-top: 0; }
+.event-card .emoji-text { margin-top: 0; color: var(--ink); font-size: clamp(1.5rem, 5vw, 2.5rem); line-height: 1.8; }
+.emoji-text span { white-space: nowrap; }
 .event:target .event-card { outline: 2px solid #2e826f; outline-offset: 2px; }
 .weibo-event { --weibo-accent: #9c430d; }
 .weibo-event::before { background: #ff8200; border-color: var(--weibo-accent); }
