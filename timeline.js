@@ -11,13 +11,15 @@ function normalize(text) {
 
 const events = Array.from(timeline.querySelectorAll('.event'), event => {
   const number = event.querySelector('.event-date').textContent.trim();
-  const text = normalize(event.querySelector('.event-card').textContent);
-  return { event, number, text };
+  const card = event.querySelector('.event-card');
+  const heading = card.querySelector('h3');
+  const text = normalize(card.textContent);
+  const example = (heading?.textContent ?? card.textContent).split('/', 1)[0].trim().replace(/\s+/g, ' ');
+  return { event, number, text, example };
 });
 
-const examples = events.filter(({ number }) => Number(number) > 0).slice(0, 2).map(({ event }) => {
-  return event.querySelector('h3').textContent.split('/')[0].trim();
-});
+const examples = events.filter(({ number, example }) => Number(number) > 0 && example)
+  .slice(0, 2).map(({ example }) => example);
 queryInput.placeholder = examples.length ? `例如 ${examples.join('、')}` : '搜索蛭朝纪事';
 
 function filterEvents() {
