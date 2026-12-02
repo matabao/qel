@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#f8f7f4">
   <title>QEL 蛭变史 · 一模</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f4f1ea;
-      --sheet: #fffcf6;
-      --ink: #262e29;
-      --muted: #54635a;
-      --line: #d8dcd3;
-      --accent: #1b604d;
-      --light-green: #e5efe6;
-      --error: #99422c;
+      --paper: #f8f7f4;
+      --sheet: #fff;
+      --ink: #302b31;
+      --muted: #645b66;
+      --line: #e5dfe4;
+      --accent: #61466a;
+      --accent-hover: #4b3353;
+      --tint: #f0eaf2;
+      --error: #9b2634;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       color: var(--ink);
       background: var(--paper);
@@ -26,41 +27,52 @@
     h1, h2, p { margin: 0; }
     a, button, input { font: inherit; }
     a { color: var(--accent); }
-    :focus-visible { outline: 3px solid #097d69; outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
-    .hero { padding: 55px 0 36px; }
-    .hero h1 { font-family: Georgia, "Songti SC", SimSun, serif; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.17; }
-    .hero-link {
-      display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 18px;
-      padding: 8px 18px; border-radius: 7px; background: var(--accent); color: #fff;
-      font-size: 1.125rem; font-weight: 700; text-decoration: none;
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 24px;
+      padding-block: 30px 22px;
     }
-    .hero-link:hover { background: #144a3b; text-decoration: underline; }
-    .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 10px; color: var(--accent); font-weight: 650; }
-    .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-block: 1px solid var(--line); }
-    .toolbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.65rem); line-height: 1.2; letter-spacing: -.02em; }
+    .hero h1 span { color: var(--accent); white-space: nowrap; }
+    .hero-link {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; justify-self: start;
+      font-size: .88rem; font-weight: 600; text-decoration: none;
+    }
+    .hero-link:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .meta {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px;
+      color: var(--muted); font-size: .84rem;
+    }
+    .meta span + span { padding-inline-start: 14px; border-inline-start: 1px solid var(--line); }
+    .toolbar { position: sticky; top: 0; z-index: 2; background: var(--sheet); border-block: 1px solid var(--line); }
+    .toolbar-inner { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .progress { width: min(320px, 48%); font-size: .88rem; font-weight: 650; }
-    progress { display: block; width: 100%; height: 8px; margin-top: 5px; accent-color: var(--accent); }
+    progress { appearance: none; display: block; width: 100%; height: 5px; margin-top: 4px; border: 0; border-radius: 99px; background: var(--tint); }
+    progress::-webkit-progress-bar { border-radius: 99px; background: var(--tint); }
+    progress::-webkit-progress-value { border-radius: 99px; background: var(--accent); }
+    progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
     button {
       min-height: 44px; padding: 7px 17px; color: #fff; background: var(--accent);
       border: 1px solid var(--accent); border-radius: 7px; font-weight: 650; cursor: pointer;
     }
-    button:hover { background: #144a3b; }
+    button:hover { background: var(--accent-hover); }
     .secondary { background: var(--sheet); color: var(--accent); }
-    .secondary:hover { background: var(--light-green); }
+    .secondary:hover { background: var(--tint); }
     .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; padding-block: 32px 50px; }
-    nav { position: sticky; top: 94px; align-self: start; }
+    nav { position: sticky; top: 94px; align-self: start; border-left: 2px solid var(--line); }
     nav a {
       display: flex; justify-content: space-between; gap: 8px; align-items: center;
-      min-height: 45px; padding: 6px 8px; border-bottom: 1px solid var(--line); text-decoration: none;
+      min-height: 45px; padding: 6px 12px; text-decoration: none;
       font-size: .92rem;
     }
-    nav a:hover { background: var(--light-green); }
+    nav a:hover { background: var(--tint); }
     nav small { color: var(--muted); white-space: nowrap; }
     .section { margin-bottom: 32px; scroll-margin-top: 88px; }
     .section-heading {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
-      border-top: 3px solid var(--accent); padding: 13px 0 12px;
+      margin-bottom: 10px; padding: 10px 16px;
+      border-radius: 8px; background: var(--tint);
     }
     .section-heading h2, #result h2 { font-size: 1.25rem; }
     .section-heading p { color: var(--muted); font-size: .9rem; }
@@ -74,28 +86,32 @@
       display: flex; align-items: baseline; gap: 9px; min-height: 44px;
       padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
     }
-    .option:has(input:checked) { background: var(--light-green); border-color: var(--accent); }
+    .option span { min-width: 0; overflow-wrap: anywhere; }
+    .option:has(input:checked) { background: var(--tint); border-color: var(--accent); }
     .option:has(input:disabled) { cursor: default; }
     input[type="radio"] { accent-color: var(--accent); flex: none; margin: 0; }
     input[type="text"] {
-      width: min(10em, 100%); min-height: 40px; margin: 3px 4px; padding: 4px 8px;
-      border: 1px solid #849b8e; border-radius: 5px; background: #fff; color: var(--ink);
+      width: min(10em, calc(100% - 8px)); min-height: 40px; margin: 3px 4px; padding: 4px 8px;
+      border: 1px solid #99899e; border-radius: 5px; background: #fff; color: var(--ink);
     }
+    #final input[type="text"] { display: block; width: min(28em, 100%); margin: 10px 0 0; }
     input:disabled { opacity: 1; }
     .feedback { margin-top: 10px; font-size: .95rem; color: var(--accent); overflow-wrap: anywhere; }
     .feedback.incorrect { color: var(--error); }
     #result {
-      margin-top: 24px; padding: 22px; border: 1px solid #b2cbbc; border-radius: 10px;
-      background: var(--light-green); scroll-margin-top: 84px;
+      margin-top: 18px; padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); border-radius: 12px;
+      background: var(--sheet); scroll-margin-top: 84px;
     }
-    #score { color: var(--accent); font: bold clamp(3rem, 9vw, 4.7rem)/1.1 Georgia, serif; }
-    .breakdown { display: flex; flex-wrap: wrap; gap: 5px 22px; padding: 0; margin: 12px 0 0; list-style: none; }
-    #answer-key { margin-top: 16px; }
+    .result-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .result-heading p { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+    #score { color: var(--accent); font-size: clamp(2rem, 5vw, 3rem); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; padding: 12px 0 0; margin: 12px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: .9rem; }
+    #answer-key { margin-top: 10px; }
     #answer-key summary {
-      width: fit-content; min-height: 44px; padding: 8px 14px; border-radius: 7px;
-      background: var(--accent); color: #fff; font-weight: 650; cursor: pointer;
+      width: fit-content; min-height: 44px; padding-block: 10px; border-radius: 4px;
+      color: var(--accent); font-weight: 650; cursor: pointer;
     }
-    #answer-key summary:hover { background: #144a3b; }
+    #answer-key summary:hover { text-decoration: underline; text-underline-offset: .22em; }
     #answer-key[open] summary { margin-bottom: 14px; }
     #reference-answers {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px;
@@ -113,21 +129,29 @@
       width: min(440px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 12px;
       padding: 24px; background: var(--sheet); color: var(--ink);
     }
-    dialog::backdrop { background: #17291dc0; }
+    dialog::backdrop { background: #302b31b3; }
     dialog p { margin: 10px 0 18px; }
     .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+    @media (min-width: 980px) {
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 760px) {
       .wrap { width: calc(100% - 32px); }
-      .hero { padding: 30px 0 24px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 8px 18px; }
+      .hero-link { grid-row: 1; }
+      .meta { gap: 4px 8px; margin-top: 4px; }
+      .meta span + span { padding-inline-start: 8px; }
+      .breakdown { grid-template-columns: 1fr; gap: 5px; }
       .layout { display: block; padding-top: 16px; }
-      nav { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; margin-bottom: 24px; }
+      nav { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 18px; border: 0; }
+      nav a { display: grid; justify-items: center; align-content: center; gap: 1px; padding: 4px 2px; border: 1px solid var(--line); border-radius: 6px; font-size: .75rem; text-align: center; }
       .question { padding: 13px; }
     }
   </style>
 </head>
 <body>
   <header class="hero wrap">
-    <h1>QEL 蛭变史 · 一模</h1>
+    <h1>QEL 蛭变史 · <span>一模</span></h1>
     <a class="hero-link" href="./index.html" target="_blank" rel="noopener">
       资蛭通鉴 <span aria-hidden="true">↗</span>
     </a>
@@ -145,8 +169,10 @@
   </div>
   <main class="wrap">
     <section id="result" aria-labelledby="result-title" tabindex="-1" hidden>
-      <h2 id="result-title">本次得分</h2>
-      <p><strong id="score"></strong> / 100 分</p>
+      <div class="result-heading">
+        <h2 id="result-title">本次得分</h2>
+        <p><strong id="score"></strong> / 100 分</p>
+      </div>
       <ul class="breakdown" id="breakdown"></ul>
       <details id="answer-key">
         <summary>查看参考答案</summary>
