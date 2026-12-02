@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>QEL 蛭变史 · 一模</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f1ea;
+      --sheet: #fffcf6;
+      --ink: #262e29;
+      --muted: #54635a;
+      --line: #d8dcd3;
+      --accent: #1b604d;
+      --light-green: #e5efe6;
+      --error: #99422c;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; line-height: 1.65; }
+    h1, h2, p { margin: 0; }
+    a, button, input { font: inherit; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid #097d69; outline-offset: 3px; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+    .hero { padding: 55px 0 36px; }
+    .hero h1 { font-family: Georgia, "Songti SC", SimSun, serif; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.17; }
+    .hero-link {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 18px;
+      padding: 8px 18px; border-radius: 7px; background: var(--accent); color: #fff;
+      font-size: 1.125rem; font-weight: 700; text-decoration: none;
+    }
+    .hero-link:hover { background: #144a3b; text-decoration: underline; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 10px; color: var(--accent); font-weight: 650; }
+    .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-block: 1px solid var(--line); }
+    .toolbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .progress { width: min(320px, 48%); font-size: .88rem; font-weight: 650; }
+    progress { display: block; width: 100%; height: 8px; margin-top: 5px; accent-color: var(--accent); }
+    button {
+      min-height: 44px; padding: 7px 17px; color: #fff; background: var(--accent);
+      border: 1px solid var(--accent); border-radius: 7px; font-weight: 650; cursor: pointer;
+    }
+    button:hover { background: #144a3b; }
+    .secondary { background: var(--sheet); color: var(--accent); }
+    .secondary:hover { background: var(--light-green); }
+    .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; padding-block: 32px 50px; }
+    nav { position: sticky; top: 94px; align-self: start; }
+    nav a {
+      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+      min-height: 45px; padding: 6px 8px; border-bottom: 1px solid var(--line); text-decoration: none;
+      font-size: .92rem;
+    }
+    nav a:hover { background: var(--light-green); }
+    nav small { color: var(--muted); white-space: nowrap; }
+    .section { margin-bottom: 32px; scroll-margin-top: 88px; }
+    .section-heading {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
+      border-top: 3px solid var(--accent); padding: 13px 0 12px;
+    }
+    .section-heading h2, #result h2 { font-size: 1.25rem; }
+    .section-heading p { color: var(--muted); font-size: .9rem; }
+    .question { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; padding: 18px; }
+    fieldset { margin: 0; min-inline-size: 0; padding: 0; border: 0; }
+    legend { padding: 0; }
+    legend, .prompt { font-weight: 650; overflow-wrap: anywhere; }
+    .prompt { white-space: pre-line; }
+    .options { display: grid; gap: 7px; margin-top: 12px; }
+    .option {
+      display: flex; align-items: baseline; gap: 9px; min-height: 44px;
+      padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+    }
+    .option:has(input:checked) { background: var(--light-green); border-color: var(--accent); }
+    .option:has(input:disabled) { cursor: default; }
+    input[type="radio"] { accent-color: var(--accent); flex: none; margin: 0; }
+    input[type="text"] {
+      width: min(10em, 100%); min-height: 40px; margin: 3px 4px; padding: 4px 8px;
+      border: 1px solid #849b8e; border-radius: 5px; background: #fff; color: var(--ink);
+    }
+    input:disabled { opacity: 1; }
+    .feedback { margin-top: 10px; font-size: .95rem; color: var(--accent); overflow-wrap: anywhere; }
+    .feedback.incorrect { color: var(--error); }
+    #result {
+      margin-top: 24px; padding: 22px; border: 1px solid #b2cbbc; border-radius: 10px;
+      background: var(--light-green); scroll-margin-top: 84px;
+    }
+    #score { color: var(--accent); font: bold clamp(3rem, 9vw, 4.7rem)/1.1 Georgia, serif; }
+    .breakdown { display: flex; flex-wrap: wrap; gap: 5px 22px; padding: 0; margin: 12px 0 0; list-style: none; }
+    #answer-key { margin-top: 16px; }
+    #answer-key summary {
+      width: fit-content; min-height: 44px; padding: 8px 14px; border-radius: 7px;
+      background: var(--accent); color: #fff; font-weight: 650; cursor: pointer;
+    }
+    #answer-key summary:hover { background: #144a3b; }
+    #answer-key[open] summary { margin-bottom: 14px; }
+    #reference-answers {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px;
+    }
+    .answer-section {
+      padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--sheet); overflow-wrap: anywhere;
+    }
+    .answer-section h3 { margin: 0; font-size: 1rem; }
+    .answer-section ol { margin: 8px 0 0; padding-inline-start: 1.5em; }
+    .answer-section li + li { margin-top: 5px; }
+    .answer-note { color: var(--muted); font-size: .9rem; }
+    .bottom-actions { display: flex; justify-content: flex-end; }
+    dialog {
+      width: min(440px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 12px;
+      padding: 24px; background: var(--sheet); color: var(--ink);
+    }
+    dialog::backdrop { background: #17291dc0; }
+    dialog p { margin: 10px 0 18px; }
+    .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { padding: 30px 0 24px; }
+      .layout { display: block; padding-top: 16px; }
+      nav { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; margin-bottom: 24px; }
+      .question { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <h1>QEL 蛭变史 · 一模</h1>
+    <a class="hero-link" href="./index.html" target="_blank" rel="noopener">
+      资蛭通鉴 <span aria-hidden="true">↗</span>
+    </a>
+    <p class="meta"><span>26 道题</span><span>满分 100 分</span><span>建议用时 30 分钟</span></p>
+  </header>
+  <div class="toolbar">
+    <div class="toolbar-inner wrap">
+      <div class="progress">
+        <label for="progress" id="progress-label"></label>
+        <progress id="progress" value="0"></progress>
+      </div>
+      <button type="submit" form="exam" id="submit">交卷并评分</button>
+      <button type="button" class="secondary" id="reset" hidden>重新答题</button>
+    </div>
+  </div>
+  <main class="wrap">
+    <section id="result" aria-labelledby="result-title" tabindex="-1" hidden>
+      <h2 id="result-title">本次得分</h2>
+      <p><strong id="score"></strong> / 100 分</p>
+      <ul class="breakdown" id="breakdown"></ul>
+      <details id="answer-key">
+        <summary>查看参考答案</summary>
+        <div id="reference-answers"></div>
+      </details>
+    </section>
+    <div class="layout">
+      <nav id="sections" aria-label="试卷题型"></nav>
+      <form id="exam" autocomplete="off">
+        <div id="questions"></div>
+        <div id="bottom-actions" class="bottom-actions">
+          <button type="submit">交卷并评分</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <dialog id="confirm-submit" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">还有题目未作答</h2>
+    <p id="unanswered"></p>
+    <form method="dialog" class="dialog-actions">
+      <button value="continue" class="secondary" autofocus>继续答题</button>
+      <button value="submit">确认交卷</button>
+    </form>
+  </dialog>
+  <noscript><p class="wrap">请启用 JavaScript 后重新打开试卷。</p></noscript>
+
+  <script type="application/json" id="exam-data">
+[
+  {
+    "id": "choice",
+    "title": "一、单项选择题",
+    "points": 4,
+    "unit": "每题",
+    "questions": [
+      {
+        "prompt": "QEL 的称呼起源于哪一件事？",
+        "options": [
+          "小游戏直播开始要求报备",
+          "训练赛金色雨后，太子登基并改国号为 q",
+          "团综录制时太子淋金雨",
+          "网友给五位选手排竞走名次"
+        ],
+        "answer": "B",
+        "note": "见《资蛭通鉴》首页。"
+      },
+      {
+        "prompt": "「四阿妹鼓励式教育」对应哪一场训练赛结果？",
+        "options": [
+          "4AM 第三天只在中间一局吃鸡",
+          "4AM 第三天首尾两局都吃鸡",
+          "4AM 第二天首尾两局都吃鸡",
+          "4AM 第三天连续拿下开场两局"
+        ],
+        "answer": "B",
+        "note": "纪事 53。",
+        "revision": 3
+      },
+      {
+        "prompt": "「蛭胀」并置了哪两种变化？",
+        "options": [
+          "训练赛含金量上涨，金雨却贬值",
+          "训练赛含金量和金雨价值一齐下降",
+          "直播场观上升，训练赛积分下降",
+          "训练赛数目减少，冠军含金量上涨"
+        ],
+        "answer": "A",
+        "note": "纪事 159。"
+      },
+      {
+        "prompt": "「没人通知美工加班啊」这条纪事里，赛后公布投票结果时，用的是哪个时间点的图？",
+        "options": [
+          "上午九点",
+          "下午三点",
+          "晚上八点",
+          "中午十二点"
+        ],
+        "answer": "D",
+        "note": "纪事 66。",
+        "revision": 3
+      },
+      {
+        "prompt": "「今蚯飒爽」里，丘丘回答的是哪个问题？",
+        "options": [
+          "联盟什么时候开放 OB？",
+          "什么时候录下一期团综？",
+          "训练赛什么时候开始？",
+          "下次直播玩什么小游戏？"
+        ],
+        "answer": "A",
+        "note": "纪事 163。"
+      },
+      {
+        "prompt": "「皇家补习班」里，皇儿用什么讲了一串知识点？",
+        "options": [
+          "赛后采访的提词板",
+          "酒店的三张纸",
+          "游戏里的记分板",
+          "直播间的三条弹幕"
+        ],
+        "answer": "B",
+        "note": "纪事 174。"
+      },
+      {
+        "prompt": "「新官上任三把火」里，和观战、小游戏报备并列的是哪一项？",
+        "options": [
+          "赛后投票",
+          "有关「串狼」的讨论",
+          "训练赛替补安排",
+          "庆功宴礼物"
+        ],
+        "answer": "B",
+        "note": "纪事 114。",
+        "revision": 2
+      },
+      {
+        "prompt": "「复蛭粘贴」最初调侃的两件相似举动是什么？",
+        "options": [
+          "小纯和太子先后复盘训练赛",
+          "皇儿和三三先后直播讲题",
+          "小纯和太子先后说要给粉丝送礼物",
+          "花花和太子先后在团综里淋金雨"
+        ],
+        "answer": "C",
+        "note": "纪事 172。"
+      },
+      {
+        "prompt": "「詹詹类蚯」里，太子在采访中提到的偶像是谁？",
+        "options": [
+          "詹姆斯",
+          "科比",
+          "库里",
+          "乔丹"
+        ],
+        "answer": "A",
+        "note": "纪事 175。"
+      },
+      {
+        "prompt": "《蛭朝纪事》用哪个梗名概括「南宫问纯」被改成「南宫问稚」？",
+        "options": [
+          "齐鑫协礼",
+          "神偷奶蛭",
+          "张冠礼戴",
+          "青德瑞拉"
+        ],
+        "answer": "B",
+        "note": "纪事 184。"
+      },
+      {
+        "prompt": "「大胆雕民」里的「雕」，来自直播间里谁的什么动作？",
+        "options": [
+          "太子打哈欠",
+          "雕哥伸懒腰",
+          "队友在镜头前鼓掌",
+          "雕哥在后面打哈欠"
+        ],
+        "answer": "D",
+        "note": "纪事 113。",
+        "revision": 2
+      },
+      {
+        "prompt": "「青德瑞拉」借的是童话里的哪个时间点？",
+        "options": [
+          "清晨六点",
+          "正午十二点",
+          "晚上八点",
+          "午夜十二点"
+        ],
+        "answer": "D",
+        "note": "纪事 162，借午夜魔法消失调侃帖子失踪。"
+      },
+      {
+        "prompt": "「蛭销货」主要调侃哪种现象？",
+        "options": [
+          "周边一上架就售罄",
+          "超话反复催氪，商品链接显示的数字却没怎么动",
+          "商品改名后下架",
+          "有人在直播间抽奖送周边"
+        ],
+        "answer": "B",
+        "note": "纪事 161。"
+      },
+      {
+        "prompt": "「报备颂」记录的直播建议是什么？",
+        "options": [
+          "把报备改成赛后统一补交",
+          "取消直播内容的临时调整",
+          "安排专人及时处理报备，减少等待",
+          "把报备都改成公开投票"
+        ],
+        "answer": "C",
+        "note": "纪事 118。"
+      },
+      {
+        "prompt": "进阶版「QEL 竞走大赛」中新加的「快人千步」指哪件事？",
+        "options": [
+          "青岛直播外放电话",
+          "酒店里讲鸡兔同笼",
+          "训练赛夺冠后上微博开屏",
+          "小学数学题被带进直播间"
+        ],
+        "answer": "A",
+        "note": "纪事 121。"
+      },
+      {
+        "prompt": "「世袭制」把丘丘和太子的哪一点相似之处比作世袭？",
+        "options": [
+          "都说对方太体面",
+          "都在采访里提到同一位偶像",
+          "都给粉丝送了同一种礼物",
+          "都在直播里用同一段 BGM"
+        ],
+        "answer": "A",
+        "note": "纪事 63。",
+        "revision": 2
+      },
+      {
+        "prompt": "「青名单」是从哪种说法改出来的？",
+        "options": [
+          "训练赛候补名单",
+          "庆功宴来宾名单",
+          "小游戏直播白名单",
+          "赛后访谈提名名单"
+        ],
+        "answer": "C",
+        "note": "纪事 128。",
+        "revision": 2
+      },
+      {
+        "prompt": "「办公室挂自画像」把训练赛夺冠后的哪一幕比成挂自画像？",
+        "options": [
+          "俱乐部换比赛头像",
+          "选手换直播间背景",
+          "微博开屏",
+          "把赛后合照放上大屏"
+        ],
+        "answer": "C",
+        "note": "纪事 80。"
+      },
+      {
+        "prompt": "《蛭朝纪事》用「淋雨一蛭走／金雨蛭销」指哪次淋金雨？",
+        "options": [
+          "录团综时淋金雨",
+          "训练赛开场时淋金雨",
+          "世界赛颁奖时淋金雨",
+          "庆功宴直播里淋金雨"
+        ],
+        "answer": "A",
+        "note": "纪事 180。"
+      },
+      {
+        "prompt": "有网友把一次商务合作调侃成「小时代」。「小时」说的是这次合作的什么特点？",
+        "options": [
+          "官宣选在整点",
+          "商品开售后很快售罄",
+          "传闻中的合作期限很短",
+          "直播宣传集中在同一时段"
+        ],
+        "answer": "C",
+        "note": "纪事 143。",
+        "revision": 4
+      }
+    ]
+  },
+  {
+    "id": "fill",
+    "title": "二、填空题",
+    "points": 3,
+    "unit": "每空",
+    "questions": [
+      {
+        "parts": [
+          "「红烧三宝面」里，皇儿原本要说的食品全名是",
+          "。"
+        ],
+        "blanks": [
+          [
+            "红烧牛肉面"
+          ]
+        ],
+        "note": "纪事 119。"
+      },
+      {
+        "parts": [
+          "「巨 C 缺席」把打不进的哪一级赛事戏称为「缺席」？填写赛事类别：",
+          "。"
+        ],
+        "blanks": [
+          [
+            "世界赛",
+            "世界大赛"
+          ]
+        ],
+        "note": "纪事 168。"
+      },
+      {
+        "parts": [
+          "「一明等于二十乐」比较了两位选手试训后拿到的车费，阿乐拿到的是",
+          "元（填数字）。"
+        ],
+        "blanks": [
+          [
+            "50",
+            "五十"
+          ]
+        ],
+        "note": "纪事 82。"
+      },
+      {
+        "parts": [
+          "「青兵过境」指网友对哪一天社区讨论气氛的描述？填月日：",
+          "。"
+        ],
+        "blanks": [
+          [
+            "11月26日",
+            "11月26号",
+            "11/26",
+            "11.26",
+            "十一月二十六日",
+            "十一月二十六号"
+          ]
+        ],
+        "note": "纪事 133。"
+      },
+      {
+        "parts": [
+          "「齐鑫协礼」里，狼影说自己和哪位选手是纯爷的「左右手」？",
+          "（填写选手 ID）。"
+        ],
+        "blanks": [
+          [
+            "passion"
+          ]
+        ],
+        "note": "纪事 171。"
+      }
+    ]
+  },
+  {
+    "id": "final",
+    "title": "三、材料分析题",
+    "points": 5,
+    "unit": "本题",
+    "questions": [
+      {
+        "parts": [
+          "宝宝你很好。\n",
+          ""
+        ],
+        "blanks": [
+          [
+            "但是下次不要 wb 办公了好不好",
+            "但是下次不要微博办公了好不好"
+          ]
+        ],
+        "revision": 6
+      }
+    ]
+  }
+]
+  </script>
+  <script>
+    const exam = document.querySelector('#exam');
+    const sections = JSON.parse(document.querySelector('#exam-data').textContent);
+    const questionList = document.querySelector('#questions');
+    const sectionLinks = document.querySelector('#sections');
+    const result = document.querySelector('#result');
+    const breakdown = document.querySelector('#breakdown');
+    const answerKey = document.querySelector('#answer-key');
+    const referenceAnswers = document.querySelector('#reference-answers');
+    const progress = document.querySelector('#progress');
+    const progressLabel = document.querySelector('#progress-label');
+    const submitButton = document.querySelector('#submit');
+    const resetButton = document.querySelector('#reset');
+    const confirmSubmit = document.querySelector('#confirm-submit');
+    const bottomActions = document.querySelector('#bottom-actions');
+    const storageKey = 'qel-december-first-v1';
+    const examRevision = 6;
+    const answerGroups = [];
+    let submitted = false;
+
+    function element(tag, content = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = content;
+      node.className = className;
+      return node;
+    }
+
+    for (const section of sections) {
+      const sectionNode = element('section', '', 'section');
+      sectionNode.id = section.id;
+      const maxPoints = section.questions.reduce((sum, question) => {
+        return sum + (question.blanks?.length ?? 1) * section.points;
+      }, 0);
+      const heading = element('div', '', 'section-heading');
+      heading.append(element('h2', section.title), element('p', `${section.unit} ${section.points} 分 · 共 ${maxPoints} 分`));
+      sectionNode.append(heading);
+      const link = element('a', section.title);
+      link.href = '#' + section.id;
+      link.append(element('small', `${maxPoints} 分`));
+      sectionLinks.append(link);
+      questionList.append(sectionNode);
+      section.maxPoints = maxPoints;
+
+      section.questions.forEach((question, index) => {
+        const number = index + 1;
+        const id = `${section.id}-${number}${question.revision ? `-v${question.revision}` : ''}`;
+        const card = element('div', '', 'question');
+        const group = { section, question, units: [], card };
+        answerGroups.push(group);
+        sectionNode.append(card);
+
+        if (question.blanks) {
+          const prompt = element('p', section.id === 'final' ? question.parts[0] : `${number}. ${question.parts[0]}`, 'prompt');
+          question.blanks.forEach((accepted, blankIndex) => {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = `${id}-${blankIndex + 1}`;
+            const inputLabel = section.id === 'final' ? '材料分析题作答' : `${section.title}第 ${number} 题第 ${blankIndex + 1} 空`;
+            input.setAttribute('aria-label', inputLabel);
+            input.spellcheck = false;
+            input.maxLength = 120;
+            prompt.append(input, question.parts[blankIndex + 1]);
+            group.units.push({ name: input.name, controls: [input], accepted, reference: accepted[0], points: section.points });
+          });
+          card.append(prompt);
+        } else {
+          const fieldset = document.createElement('fieldset');
+          fieldset.append(element('legend', `${number}. ${question.prompt}`));
+          const options = element('div', '', 'options');
+          const labels = Object.fromEntries(question.options.map((option, i) => ['ABCD'[i], `${'ABCD'[i]}. ${option}`]));
+          const controls = [];
+          for (const [value, label] of Object.entries(labels)) {
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = id;
+            input.value = value;
+            const option = element('label', '', 'option');
+            option.append(input, element('span', label));
+            options.append(option);
+            controls.push(input);
+          }
+          group.units.push({ name: id, controls, accepted: [question.answer], reference: labels[question.answer], points: section.points });
+          fieldset.append(options);
+          card.append(fieldset);
+        }
+      });
+    }
+
+    const units = answerGroups.flatMap(group => group.units);
+    progress.max = units.length;
+
+    function normalize(value) {
+      return value.normalize('NFKC').toLowerCase().replace(/[\p{White_Space}\p{Punctuation}]/gu, '');
+    }
+
+    function updateProgress() {
+      const answers = new FormData(exam);
+      const count = units.filter(unit => String(answers.get(unit.name) ?? '').trim()).length;
+      progress.value = count;
+      progressLabel.textContent = `已作答 ${count} / ${units.length}`;
+      return count;
+    }
+
+    function saveAttempt() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ revision: examRevision, answers: Object.fromEntries(new FormData(exam)), submitted }));
+      } catch {
+        // The exam works even if the browser blocks local storage.
+      }
+    }
+
+    function renderReferenceAnswers() {
+      referenceAnswers.replaceChildren(...sections.map(section => {
+        const panel = element('section', '', 'answer-section');
+        const list = document.createElement('ol');
+        for (const group of answerGroups.filter(group => group.section === section)) {
+          const answer = element('li', group.units.map(unit => unit.reference).join(' · '));
+          if (group.question.note) answer.append(element('p', group.question.note, 'answer-note'));
+          list.append(answer);
+        }
+        panel.append(element('h3', section.title), list);
+        return panel;
+      }));
+    }
+
+    function finishAttempt(focusResult = true) {
+      const answers = new FormData(exam);
+      const totals = new Map(sections.map(section => [section.id, 0]));
+      let score = 0;
+
+      for (const { section, question, units, card } of answerGroups) {
+        units.forEach((unit, index) => {
+          const response = String(answers.get(unit.name) ?? '').trim();
+          const answer = normalize(response);
+          const correct = unit.accepted.some(value => normalize(value) === answer);
+          const points = correct ? unit.points : 0;
+          const label = units.length > 1 ? `第 ${index + 1} 问 · ` : '';
+          const status = correct ? '正确' : response ? '答错' : '未作答';
+          const reference = correct ? '' : ` · 参考答案 ${unit.reference}`;
+          card.append(element('p', `${label}${status} · ${points} / ${unit.points} 分${reference}`, correct ? 'feedback' : 'feedback incorrect'));
+          unit.controls.forEach(control => { control.disabled = true; });
+          totals.set(section.id, totals.get(section.id) + points);
+          score += points;
+        });
+        if (question.note) card.append(element('p', question.note, 'feedback'));
+      }
+
+      document.querySelector('#score').textContent = score;
+      breakdown.replaceChildren(...sections.map(section =>
+        element('li', `${section.title.split('、')[1]} ${totals.get(section.id)} / ${section.maxPoints} 分`)
+      ));
+      renderReferenceAnswers();
+      result.hidden = false;
+      submitButton.hidden = true;
+      bottomActions.hidden = true;
+      resetButton.hidden = false;
+      if (focusResult) {
+        result.focus({ preventScroll: true });
+        result.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    function submitAttempt() {
+      submitted = true;
+      saveAttempt();
+      finishAttempt();
+    }
+
+    exam.addEventListener('input', () => {
+      updateProgress();
+      saveAttempt();
+    });
+
+    exam.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing && event.target.matches('input[type="text"]')) {
+        event.preventDefault();
+      }
+    });
+
+    exam.addEventListener('submit', event => {
+      event.preventDefault();
+      if (submitted) return;
+      const remaining = units.length - updateProgress();
+      if (remaining === 0) {
+        submitAttempt();
+      } else {
+        document.querySelector('#unanswered').textContent = `还有 ${remaining} 项未作答，空着的题目或填空计 0 分。`;
+        confirmSubmit.returnValue = '';
+        confirmSubmit.showModal();
+      }
+    });
+
+    confirmSubmit.addEventListener('close', () => {
+      if (confirmSubmit.returnValue === 'submit') submitAttempt();
+    });
+
+    resetButton.addEventListener('click', () => {
+      if (!window.confirm('清除本次答题和得分，重新开始？')) return;
+      exam.reset();
+      units.forEach(unit => unit.controls.forEach(control => { control.disabled = false; }));
+      questionList.querySelectorAll('.feedback').forEach(node => node.remove());
+      submitted = false;
+      updateProgress();
+      saveAttempt();
+      result.hidden = true;
+      answerKey.open = false;
+      submitButton.hidden = false;
+      bottomActions.hidden = false;
+      resetButton.hidden = true;
+      submitButton.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+
+    try {
+      const attempt = JSON.parse(localStorage.getItem(storageKey));
+      if (attempt?.answers) {
+        for (const unit of units) {
+          const answer = attempt.answers[unit.name];
+          if (typeof answer !== 'string') continue;
+          for (const control of unit.controls) {
+            if (control.type === 'radio') control.checked = control.value === answer;
+            else control.value = answer;
+          }
+        }
+        submitted = attempt.revision === examRevision && attempt.submitted === true;
+      }
+    } catch {
+      // An unavailable or invalid draft can be ignored.
+    }
+    updateProgress();
+    if (submitted) finishAttempt(false);
+  </script>
+</body>
+</html>

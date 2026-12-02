@@ -79,6 +79,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   text-decoration: none;
 }
 .exam-link:hover { background: var(--pale); }
+.hero-actions .mock-exam-link { border-color: #ad7950; color: #704829; }
+.hero-actions .mock-exam-link:hover { border-color: #704829; }
 .hero-actions .chronology-link { border-color: #a57226; background: #f6dfb1; color: #65401a; }
 .hero-actions .chronology-link:hover { background: #edca89; }
 .compact-hero .shell { min-height: 235px; padding-block: 38px; }
