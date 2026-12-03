@@ -154,9 +154,6 @@
     .gold-rain span {
       position: absolute; top: -18px; width: 6px; height: 12px; border-radius: 1px;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .gold-rain { display: none; }
-    }
   </style>
 </head>
 <body>
@@ -708,8 +705,6 @@
     }
 
     function playGoldRain() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
       const rain = element('div', '', 'gold-rain');
       rain.setAttribute('aria-hidden', 'true');
       document.body.append(rain);
@@ -729,13 +724,13 @@
           { opacity: 1, offset: 0.72 },
           { transform: `translate(${drift}px, 105vh) rotate(${rotation}deg)`, opacity: 0 },
         ], {
-          duration: 1350 + Math.random() * 750,
-          delay: Math.random() * 360,
+          duration: 2700 + Math.random() * 850,
+          delay: Math.random() * 400,
           fill: 'backwards',
         });
       }
 
-      window.setTimeout(() => rain.remove(), 2500);
+      window.setTimeout(() => rain.remove(), 4000);
     }
 
     function submitAttempt() {
