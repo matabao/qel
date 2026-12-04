@@ -703,7 +703,6 @@
       if (focusResult) {
         result.focus({ preventScroll: true });
         result.scrollIntoView({ block: 'start' });
-        if (score >= 60) playGoldRain();
       }
     }
 
@@ -740,6 +739,7 @@
       submitted = true;
       saveAttempt();
       finishAttempt();
+      playGoldRain();
     }
 
     exam.addEventListener('input', () => {
