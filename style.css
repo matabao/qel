@@ -163,35 +163,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .event-date { padding-top: 20px; color: var(--accent); font-weight: 720; font-size: .93rem; overflow-wrap: anywhere; }
 .event-card { padding: 19px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
 .event-card h3 { font-size: 1.23rem; line-height: 1.4; overflow-wrap: anywhere; }
+.event-card h4 { margin: 8px 0 0; }
 .event-card p { margin-top: 8px; color: var(--muted); }
 .event-quote { margin: 8px 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
 .event-image { display: block; max-width: 100%; height: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; }
 .event-image:only-child { margin-top: 0; }
+.event-image-preview { position: relative; width: min(100%, 420px); margin-top: 14px; }
+.event-image-preview a { display: block; border-radius: 8px; }
+.event-image-preview .event-image { width: 100%; aspect-ratio: 498 / 656; }
+.event-image-preview[data-state] a { visibility: hidden; }
+.event-image-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--pale);
+  color: var(--muted);
+}
 .event-card .emoji-text { margin-top: 0; color: var(--ink); font-size: clamp(1.5rem, 5vw, 2.5rem); line-height: 1.8; }
 .emoji-text span { white-space: nowrap; }
 .event:target .event-card { outline: 2px solid #2e826f; outline-offset: 2px; }
-.weibo-event { --weibo-accent: #9c430d; }
-.weibo-event::before { background: #ff8200; border-color: var(--weibo-accent); }
-.weibo-event .event-date, .weibo-event h3 { color: var(--weibo-accent); }
-.weibo-event .event-card { background: #fff5e9; border-color: #efb982; }
-.weibo-event .event-card p { color: #69422e; }
-.weibo-event .event-card .event-subtitle { margin-top: 4px; color: var(--weibo-accent); font-size: .95rem; font-weight: 700; }
-.weibo-event:target .event-card, .weibo-event .screenshot-link:focus-visible { outline-color: var(--weibo-accent); }
-.weibo-event .screenshot-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: #b94b00;
-  color: #fff;
-  font-size: .875rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-.weibo-event .screenshot-link:hover { background: var(--weibo-accent); }
 .works { display: grid; gap: 16px; max-width: 760px; }
 .work h2 { font-size: clamp(1.35rem, 4vw, 1.85rem); line-height: 1.4; }
 .work-text { margin-top: 17px; }
@@ -347,8 +340,6 @@ footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; 
   .event::before { top: 7px; left: 0; }
   .event-date { padding-top: 0; }
   .event-card { padding: 15px; }
-  .weibo-event .event-card { padding-block: 12px; }
-  .weibo-event .event-card p { line-height: 1.55; }
   .chronology { --track-x: .4rem; --track-indent: 1.65rem; }
   .race-event { grid-template-columns: minmax(0, 1fr); gap: 7px; }
 }

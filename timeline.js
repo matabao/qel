@@ -55,3 +55,21 @@ window.addEventListener('hashchange', () => {
 });
 filterEvents();
 search.hidden = false;
+
+for (const preview of timeline.querySelectorAll('.event-image-preview')) {
+  const image = preview.querySelector('img');
+  const status = preview.querySelector('.event-image-status');
+  if (image.complete && image.naturalWidth) continue;
+
+  preview.dataset.state = 'loading';
+  status.textContent = '图片加载中…';
+  status.hidden = false;
+
+  image.decode().then(() => {
+    delete preview.dataset.state;
+    status.hidden = true;
+  }, () => {
+    preview.dataset.state = 'error';
+    status.textContent = '图片加载失败';
+  });
+}
