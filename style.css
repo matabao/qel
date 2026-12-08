@@ -170,9 +170,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .event-image:only-child { margin-top: 0; }
 .event-image-preview { position: relative; width: min(100%, 420px); margin-top: 14px; }
 .event-image-preview a { display: block; border-radius: 8px; }
-.event-image-preview .event-image { width: 100%; aspect-ratio: 498 / 656; }
-.event-image-preview[data-state] a { visibility: hidden; }
-.event-image-status {
+.event-image-preview .event-image { width: 100%; }
+.image-loading-frame { position: relative; width: 100%; }
+.image-loading-frame:not(:only-child):has(> .event-image) { margin-top: 14px; }
+.image-loading-frame > .event-image { width: 100%; margin-top: 0; }
+.image-loading-status {
   position: absolute;
   inset: 0;
   display: grid;
@@ -181,6 +183,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   border-radius: 8px;
   background: var(--pale);
   color: var(--muted);
+  pointer-events: none;
 }
 .event-card .emoji-text { margin-top: 0; color: var(--ink); font-size: clamp(1.5rem, 5vw, 2.5rem); line-height: 1.8; }
 .emoji-text span { white-space: nowrap; }

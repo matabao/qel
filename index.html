@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="timeline.js" defer></script>
+  <script src="image-loading.js" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -69,9 +70,8 @@
             <p>汰渍接受采访时说：</p>
             <div class="event-image-preview">
               <a href="assets/zhi-ji.png" target="_blank" rel="noopener" aria-label="在新标签页查看采访截图原图">
-                <img class="event-image" src="assets/zhi-ji.png" alt="采访字幕截图。他说，去年世界杯第三，以为那是个开始，没想到那是自己最好的世界赛成绩。听到队友夺冠的欢呼，他为队伍终于拿到冠军而开心，也因为觉得好像没有自己大家也能拿冠军而失落。" width="498" height="656" decoding="async">
+                <img class="event-image" src="assets/previews/zhi-ji.jpg" alt="采访字幕截图。他说，去年世界杯第三，以为那是个开始，没想到那是自己最好的世界赛成绩。听到队友夺冠的欢呼，他为队伍终于拿到冠军而开心，也因为觉得好像没有自己大家也能拿冠军而失落。" width="498" height="656" decoding="async" fetchpriority="high">
               </a>
-              <span class="event-image-status" role="status" hidden></span>
             </div>
           </article>
         </li>
@@ -80,7 +80,7 @@
           <article class="event-card">
             <h3>蛭业选手手滑</h3>
             <p>指水蛭骂 suk，汰渍队友浅唱点赞。</p>
-            <img class="event-image" src="assets/zhi-ye-xuan-shou-shou-hua.png" alt="截图上方是评论，下方的通知显示天霸浅唱赞了这条评论。" width="1240" height="668" loading="lazy" decoding="async">
+            <img class="event-image" src="assets/previews/zhi-ye-xuan-shou-shou-hua.jpg" alt="截图上方是评论，下方的通知显示天霸浅唱赞了这条评论。" width="1240" height="668" loading="lazy" decoding="async">
           </article>
         </li>
         <li class="event" id="fei-lai-heng-zhi">
@@ -102,7 +102,13 @@
           <p class="event-date">199</p>
           <article class="event-card">
             <h3>奶味水蛭</h3>
-            <img class="event-image" src="assets/nai-wei-shui-zhi.png" alt="蓝底文字图，写着继小奶腿、小奶音、小奶蛭之后，又来了一个小奶糕。" width="1080" height="1440" loading="lazy" decoding="async">
+            <blockquote class="event-quote">
+              <p>自小奶腿<br>
+                小奶音<br>
+                小奶蛭之后<br>
+                现在又来了一个小奶糕<br>
+                大家一起恭迎小奶糕</p>
+            </blockquote>
           </article>
         </li>
         <li class="event" id="yu-zhi-cai">
@@ -133,7 +139,7 @@
           <article class="event-card">
             <h3>真假女友</h3>
             <p>指太子和纯爷一起上热搜，太子的是真前女友，纯爷的女友是杂志名。</p>
-            <img class="event-image" src="assets/zhen-jia-nv-you.png" alt="微博截图，两条热搜分别提到前女友合照和白小纯的《女友》杂志采访。" width="1080" height="1440" loading="lazy" decoding="async">
+            <img class="event-image" src="assets/previews/zhen-jia-nv-you.jpg" alt="微博截图，两条热搜分别提到前女友合照和白小纯的《女友》杂志采访。" width="1080" height="1440" loading="lazy" decoding="async">
           </article>
         </li>
         <li class="event" id="zhi-pian-ren">
@@ -155,7 +161,7 @@
           <article class="event-card">
             <h3>高考装修</h3>
             <p>指太子高考期间说被装修吵得没睡好。</p>
-            <img class="event-image" src="assets/gao-kao-zhuang-xiu.png" alt="6 月 8 日的发言截图，红框标出了因装修吵闹没睡好的文字。" width="666" height="152" loading="lazy" decoding="async">
+            <img class="event-image" src="assets/previews/gao-kao-zhuang-xiu.jpg" alt="6 月 8 日的发言截图，红框标出了因装修吵闹没睡好的文字。" width="666" height="152" loading="lazy" decoding="async">
           </article>
         </li>
         <li class="event" id="shu-you-shu-de-ying-fa">
@@ -232,7 +238,7 @@
           <article class="event-card">
             <h3>宫务员 / 蛭同道合</h3>
             <p>指水蛭和其粉丝都喜欢微博办公。</p>
-            <img class="event-image" src="assets/gong-wu-yuan.jpg" alt="评论截图，留言称下次不要微博办公了。" width="1068" height="254" loading="lazy" decoding="async">
+            <img class="event-image" src="assets/previews/gong-wu-yuan.jpg" alt="评论截图，留言称下次不要微博办公了。" width="1068" height="254" loading="lazy" decoding="async">
           </article>
         </li>
         <li class="event" id="lin-yu-yi-zhi-zou">
@@ -248,7 +254,7 @@
             <h3>张冠礼戴</h3>
             <p>指汰渍做的事情被安到别人的身上。</p>
             <p>有网友用这个词形容汰渍粉丝把「女朋友是房管」的说法嫁接到白身上。这个梗也叫「青红造白」，泛指把太子的坏事扣在纯爷头上。</p>
-            <img class="event-image" src="assets/fang-guan-statement.png" alt="2023 年 9 月 3 日的微博道歉截图，正文回应恋情、直播互动和粉丝福袋的发放。" width="732" height="1138" loading="lazy" decoding="async">
+            <img class="event-image" src="assets/previews/fang-guan-statement.jpg" alt="2023 年 9 月 3 日的微博道歉截图，正文回应恋情、直播互动和粉丝福袋的发放。" width="732" height="1138" loading="lazy" decoding="async">
           </article>
         </li>
         <li class="event" id="qiu-zhi-bu-de">
@@ -1105,7 +1111,7 @@
           <article class="event-card">
             <h3>庆波曲线</h3>
             <p>网友用仿学术口吻定义的一类「奇异增长曲线」：在无显著外部刺激的条件下，样本 zqb 的支持度在单位观测周期内出现七百万人规模的突发性跃升，被戏称为「27 考研考公群体偏好研究」中的标志性研究对象。</p>
-            <img class="event-image" src="assets/qingbo-curve.jpg" alt="标题为「庆波曲线」的四位选手分段涨幅对比图，青稚的曲线在 07:44 后出现明显跃升。" width="1206" height="1107" loading="lazy" decoding="async">
+            <img class="event-image" src="assets/previews/qingbo-curve.jpg" alt="标题为「庆波曲线」的四位选手分段涨幅对比图，青稚的曲线在 07:44 后出现明显跃升。" width="1206" height="1107" loading="lazy" decoding="async">
           </article>
         </li>
         <li class="event" id="extra-training-11">
@@ -1113,7 +1119,7 @@
           <article class="event-card">
             <h3>陆家嘴东方明珠</h3>
             <p>投票活动中，青稚的票数每分钟涨幅多次陡升。有网友质疑「水蛭」在后台注水，并把这些陡升的曲线戏称为「陆家嘴坡度」。</p>
-            <img class="event-image" src="assets/vote-growth-57.jpg" alt="四位选手的票数每分钟涨幅折线图，青稚的黄色曲线出现多次尖峰，图上写着「陆家嘴到了」。" width="1206" height="779" loading="lazy" decoding="async">
+            <img class="event-image" src="assets/previews/vote-growth-57.jpg" alt="四位选手的票数每分钟涨幅折线图，青稚的黄色曲线出现多次尖峰，图上写着「陆家嘴到了」。" width="1206" height="779" loading="lazy" decoding="async">
           </article>
         </li>
         <li class="event" id="extra-training-10">
