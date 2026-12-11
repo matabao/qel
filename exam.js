@@ -4,6 +4,7 @@ const sections = JSON.parse(examData.textContent);
 const questionList = document.querySelector('#questions');
 const sectionLinks = document.querySelector('#sections');
 const result = document.querySelector('#result');
+const rating = document.querySelector('#rating');
 const breakdown = document.querySelector('#breakdown');
 const answerKey = document.querySelector('#answer-key');
 const referenceAnswers = document.querySelector('#reference-answers');
@@ -147,6 +148,11 @@ function finishAttempt(focusResult = true) {
   }
 
   document.querySelector('#score').textContent = score;
+  if (rating) {
+    const ratingBands = [[95, 'SSS'], [90, 'SS+'], [85, 'SS'], [80, 'S+'], [75, 'S'],
+      [70, 'A+'], [60, 'A'], [50, 'B+']];
+    rating.textContent = ratingBands.find(([minimum]) => score >= minimum)?.[1] ?? 'B';
+  }
   breakdown.replaceChildren(...sections.map(section =>
     element('li', `${section.title.split('、')[1]} ${totals.get(section.id)} / ${section.maxPoints} 分`)
   ));

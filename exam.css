@@ -109,6 +109,12 @@ input:disabled { opacity: 1; }
 }
 .result-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .result-heading p { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.result-marks { display: grid; justify-items: end; gap: 6px; }
+.result-heading .result-rating {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 9px; border-radius: 6px; background: #fff1ce; color: #744305;
+}
+.result-rating strong { font-size: 1.1rem; }
 #score { color: var(--accent); font-size: clamp(2rem, 5vw, 3rem); font-variant-numeric: tabular-nums; line-height: 1.15; }
 .breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; padding: 12px 0 0; margin: 12px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: .9rem; }
 #answer-key { margin-top: 10px; }
