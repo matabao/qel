@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN" data-exam-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf4f8">
+  <title>QEL 蛭变史 · 二模</title>
+  <link rel="stylesheet" href="exam.css">
+</head>
+<body>
+  <header class="hero wrap">
+    <h1>QEL 蛭变史 · <span>二模</span></h1>
+    <a class="hero-link" href="./index.html" target="_blank" rel="noopener">
+      资蛭通鉴 <span aria-hidden="true">↗</span>
+    </a>
+    <p class="meta"><span>26 道题</span><span>满分 100 分</span><span>建议用时 30 分钟</span></p>
+  </header>
+  <div class="toolbar">
+    <div class="toolbar-inner wrap">
+      <div class="progress">
+        <label for="progress" id="progress-label"></label>
+        <progress id="progress" value="0"></progress>
+      </div>
+      <button type="submit" form="exam" id="submit">交卷并评分</button>
+      <button type="button" class="secondary" id="reset" hidden>重新答题</button>
+    </div>
+  </div>
+  <main class="wrap">
+    <section id="result" aria-labelledby="result-title" tabindex="-1" hidden>
+      <div class="result-heading">
+        <h2 id="result-title">本次得分</h2>
+        <p><strong id="score"></strong> / 100 分</p>
+      </div>
+      <ul class="breakdown" id="breakdown"></ul>
+      <details id="answer-key">
+        <summary>查看参考答案</summary>
+        <div id="reference-answers"></div>
+      </details>
+    </section>
+    <div class="layout">
+      <nav id="sections" aria-label="试卷题型"></nav>
+      <form id="exam" autocomplete="off">
+        <div id="questions"></div>
+        <div id="bottom-actions" class="bottom-actions">
+          <button type="submit">交卷并评分</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <dialog id="confirm-submit" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">还有题目未作答</h2>
+    <p id="unanswered"></p>
+    <form method="dialog" class="dialog-actions">
+      <button value="continue" class="secondary" autofocus>继续答题</button>
+      <button value="submit">确认交卷</button>
+    </form>
+  </dialog>
+  <noscript><p class="wrap">请启用 JavaScript 后重新打开试卷。</p></noscript>
+
+  <script type="application/json" id="exam-data" data-storage-key="qel-mock2-v1" data-revision="10">
+[
+  {
+    "id": "choice",
+    "title": "一、单项选择题",
+    "points": 4,
+    "unit": "每题",
+    "questions": [
+      {
+        "prompt": "「蛭嫉 / 蛭忌」的采访截图里，汰渍为什么在听到队友夺冠后既高兴又失落？",
+        "options": [
+          "为拿到世界杯第三开心，又遗憾队友没有一起上台",
+          "为队伍终于夺冠开心，又觉得没有自己队伍似乎也能夺冠",
+          "为得到首发机会开心，又遗憾世界赛没打进前三",
+          "为队友打进决赛开心，又遗憾队伍最后没夺冠"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「蛭嫉 / 蛭忌」。采访截图把队伍夺冠的喜悦和觉得队伍少了自己也能赢的失落放在了一起。",
+        "revision": 5,
+        "answerId": "choice-6-v5"
+      },
+      {
+        "prompt": "「红色高跟鞋」里，任来找咚咚做什么？",
+        "options": [
+          "双排",
+          "复盘",
+          "连麦唱歌",
+          "一起看比赛"
+        ],
+        "answer": "A",
+        "note": "见《蛭朝纪事》「红色高跟鞋」。"
+      },
+      {
+        "prompt": "「一生蛭爱」把丘丘的奶蛭语录、早起虫论写成了哪桩宫廷情节的铺垫？",
+        "options": [
+          "丘丘被派去修栈道",
+          "丘丘获封太子嫔",
+          "丘丘被立为新太蛭",
+          "丘丘奉旨做花鸟使"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「一生蛭爱」。仿古设定里，丘丘的高蛭量言论打动太蛭，获封太子嫔。",
+        "revision": 3
+      },
+      {
+        "prompt": "「庆波曲线」用仿学术的口吻描述了什么？",
+        "options": [
+          "训练赛排名逐局下滑",
+          "支持度在短时间内突发跃升",
+          "直播观众稳定增长",
+          "商品销量先涨后降"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「庆波曲线」。"
+      },
+      {
+        "prompt": "「零元下首发」里，发帖的人要求联盟取消谁的首发资格？",
+        "options": [
+          "明哥和野桃",
+          "明哥和吒宝",
+          "野桃和三三",
+          "吒宝和三三"
+        ],
+        "answer": "A",
+        "note": "见《蛭朝纪事》「零元下首发」。微博帖要求取消明哥和野桃的首发资格。",
+        "revision": 4
+      },
+      {
+        "prompt": "《蛭朝纪事》里的「蛭片人」指什么？",
+        "options": [
+          "汰渍让队友拍训练赛的第一视角",
+          "汰渍让粉丝剪直播高光片段",
+          "汰渍让其前女友拍私密照片和视频",
+          "汰渍给团综拍赛后花絮"
+        ],
+        "answer": "C",
+        "note": "释义见《蛭朝纪事》「蛭片人」。",
+        "revision": 8,
+        "answerId": "choice-1-v8"
+      },
+      {
+        "prompt": "「太子东征高丽失败」里，哪类账号转发了相关内容？",
+        "options": [
+          "PEL 赛事官号",
+          "LCK 资讯号",
+          "KPL 战队号",
+          "训练赛记分号"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「太子东征高丽失败」。"
+      },
+      {
+        "prompt": "「蚯蛭若嗑」里，蚯蛭双方对 CP 粉的态度为何反复？",
+        "options": [
+          "双方都希望 CP 粉只在赛后发言",
+          "双方对先给谁剪视频有争执",
+          "一方始终劝嗑，另一方始终分割",
+          "双方都想舞 CP 粉，又怕给对方赋魅"
+        ],
+        "answer": "D",
+        "note": "见《蛭朝纪事》「蚯蛭若嗑」。词条说双方时而劝嗑、时而分割。",
+        "revision": 4
+      },
+      {
+        "prompt": "「PEL 竞女一」里，小锁是在做哪次粉丝福利时女装出镜的？",
+        "options": [
+          "一万粉福利",
+          "五万粉福利",
+          "十万粉福利",
+          "二十万粉福利"
+        ],
+        "answer": "C",
+        "note": "见《蛭朝纪事》「PEL 竞女一」。小锁做十万粉福利时女装出镜，和无痕连麦。",
+        "revision": 6
+      },
+      {
+        "prompt": "「ming查丘豪」的仿古故事里，太蛭还没登基时，ming 做的是什么差事？",
+        "options": [
+          "替太蛭掌管蛭机",
+          "当出谋划策的花鸟使",
+          "到湘地替太蛭招兵",
+          "主持泰山封禅"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「ming查丘豪」。故事把太蛭登基前的 ming 写成出谋划策的「花鸟使」。",
+        "revision": 2
+      },
+      {
+        "prompt": "初版「青皮子讨封」里，听到粉丝追问「qz 呢！老师！qz 不帅吗！」之后，男粉怎么回应？",
+        "options": [
+          "沉默",
+          "改口说两个人都帅",
+          "请对方先看训练赛",
+          "反问「会不会」"
+        ],
+        "answer": "A",
+        "note": "见《蛭朝纪事》「青皮子讨封」。男粉先夸白小纯帅，听见追问后沉默。",
+        "revision": 3
+      },
+      {
+        "prompt": "「青芒TV」词条中，白小纯的实际表现和嘉宾的误会分别是什么？",
+        "options": [
+          "实际拿下最后一杀，嘉宾以为他拿了一血",
+          "实际第一个淘汰，嘉宾以为他拿了一血",
+          "实际拿了一血，嘉宾以为他是最后一个淘汰",
+          "实际拿了一血，嘉宾以为他是第一个淘汰"
+        ],
+        "answer": "D",
+        "note": "见《蛭朝纪事》「青芒TV」。"
+      },
+      {
+        "prompt": "【左右手理论中】纯爷的左右手是谁？",
+        "options": [
+          "passion 和梦扬",
+          "passion 和狼影",
+          "狼影和无痕",
+          "梦扬和无痕"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「齐鑫协礼」。狼影说自己和 passion 是纯爷的「左右手」。",
+        "revision": 6
+      },
+      {
+        "prompt": "「蛭大才疏」借「志大才疏」改了一个字。梗里的「蛭向」和能力是怎样的关系？",
+        "options": [
+          "蛭向很小，能力也小",
+          "蛭向很小，能力有余",
+          "蛭向越大，能力越强",
+          "蛭向很大，能力跟不上"
+        ],
+        "answer": "D",
+        "note": "见《蛭朝纪事》「蛭大才疏」。词条把心比天高、命比纸薄写成了蛭向与能力的落差。",
+        "revision": 4
+      },
+      {
+        "prompt": "「电棍理论」是吒宝开的观赛玩笑。他设想观众拿着电棍站在哪里？",
+        "options": [
+          "解说台旁边",
+          "选手身后",
+          "比赛场馆门口",
+          "教练席前面"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「电棍理论」。玩笑里是让观众拿着电棍站在选手身后。",
+        "revision": 4
+      },
+      {
+        "prompt": "「藏马熊的模拟熊生」的配图里，热搜说青稚给顾居居带了什么？",
+        "options": [
+          "冰箱贴",
+          "雪",
+          "牙膏",
+          "礼盒"
+        ],
+        "answer": "B",
+        "note": "见《蛭朝纪事》「藏马熊的模拟熊生」。"
+      },
+      {
+        "prompt": "「低端商务」里，sq 回应粉丝时说要怎么来？",
+        "options": [
+          "一步一步来",
+          "等赛季结束再来",
+          "一次做到位",
+          "按销量倒着来"
+        ],
+        "answer": "A",
+        "note": "见《蛭朝纪事》「低端商务」。"
+      },
+      {
+        "prompt": "「青皮子讨封 2.0」配图里，WhiteElegy 针对「会不会抢青稚」怎么回答？",
+        "options": [
+          "要看转会费",
+          "还在谈",
+          "不会",
+          "等官宣"
+        ],
+        "answer": "C",
+        "note": "见《蛭朝纪事》「青皮子讨封 2.0 / 会不会」。"
+      },
+      {
+        "prompt": "按「和平青英发大水了」的说法，被封的是哪个直播间，封了多久？",
+        "options": [
+          "PEL 微博官方直播间，七天",
+          "PEL 抖音官方直播间，七天",
+          "PEL 微博官方直播间，三十天",
+          "PEL 抖音官方直播间，三十天"
+        ],
+        "answer": "D",
+        "note": "见《蛭朝纪事》「和平青英发大水了」。词条写的是 PEL 抖音官方直播间被封三十天。",
+        "revision": 4
+      },
+      {
+        "prompt": "「预制菜」里，被拿来和六万观看人数对比的是哪个直播间？",
+        "options": [
+          "天霸官方直播间",
+          "三三直播间",
+          "PEL 抖音官方直播间",
+          "西门风直播间"
+        ],
+        "answer": "D",
+        "note": "见《蛭朝纪事》「预制菜」。"
+      }
+    ]
+  },
+  {
+    "id": "fill",
+    "title": "二、填空题",
+    "points": 3,
+    "unit": "每空",
+    "questions": [
+      {
+        "parts": [
+          "《蛭朝纪事》把脂粉为蛭构建的屏障称为「",
+          "」。请填完整词条名。"
+        ],
+        "blanks": [
+          [
+            "蛭障"
+          ]
+        ],
+        "note": "见《蛭朝纪事》「蛭障」。词条释义即「脂粉为蛭所构建的屏障」。",
+        "revision": 3
+      },
+      {
+        "parts": [
+          "「高考装修」里，当事人说没睡好是因为被",
+          "吵到了。"
+        ],
+        "blanks": [
+          [
+            "装修",
+            "装修声",
+            "装修噪音"
+          ]
+        ],
+        "note": "见《蛭朝纪事》「高考装修」。"
+      },
+      {
+        "parts": [
+          "「奶味水蛭」中，在小奶腿、小奶音和小奶蛭之后，新出现的称呼是",
+          "。"
+        ],
+        "blanks": [
+          [
+            "小奶糕"
+          ]
+        ],
+        "note": "见《蛭朝纪事》「奶味水蛭」。"
+      },
+      {
+        "parts": [
+          "「迫击炮梦男」是网友给",
+          "起的外号。（填选手名）"
+        ],
+        "blanks": [
+          [
+            "沫竹"
+          ]
+        ],
+        "note": "见《蛭朝纪事》「迫击炮梦男」。沫竹在游戏里钟爱迫击炮。",
+        "revision": 5
+      },
+      {
+        "parts": [
+          "「水都买歪来」的三张配图都指向哪款游戏的超话？",
+          "（填游戏名）"
+        ],
+        "blanks": [
+          [
+            "英雄联盟",
+            "LOL",
+            "League of Legends"
+          ]
+        ],
+        "note": "见《蛭朝纪事》「水都买歪来」。"
+      }
+    ]
+  },
+  {
+    "id": "final",
+    "title": "三、材料分析题",
+    "points": 5,
+    "unit": "本题",
+    "questions": [
+      {
+        "parts": [
+          "材料｜一张联名套装的拼购帖下，有人说，两百块能买羽绒服，也能买两支牙膏，但因为青稚选了两支牙膏。\n问题｜根据《蛭朝纪事》「爱拼才会赢 / 穷有穷的富法」的配图，原评论接着说「这就是____」。请照原图填写四个字。\n",
+          ""
+        ],
+        "blanks": [
+          [
+            "带货能力"
+          ]
+        ],
+        "exact": true,
+        "note": "见《蛭朝纪事》「爱拼才会赢 / 穷有穷的富法」。第二张配图的评论写道「这就是带货能力」。",
+        "revision": 6
+      }
+    ]
+  }
+]
+  </script>
+  <script src="exam.js"></script>
+</body>
+</html>
