@@ -197,6 +197,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .event-card h3 { font-size: 1.23rem; line-height: 1.4; overflow-wrap: anywhere; }
 .event-card h4 { margin: 8px 0 0; }
 .event-card p { margin-top: 8px; color: var(--muted); }
+.event-transcript { margin: 8px 0 0; padding-inline-start: 1.75em; list-style: decimal; }
+.event-transcript li + li { margin-top: 8px; }
 .event-quote { margin: 8px 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
 .event-image { display: block; max-width: 100%; height: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; }
 .event-image:only-child { margin-top: 0; }
